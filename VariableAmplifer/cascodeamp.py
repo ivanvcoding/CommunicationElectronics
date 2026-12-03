@@ -11,6 +11,15 @@ ro1, ro2, gm1, gm2, Rc1, Rs1, Rs2 = sp.symbols(
     'ro1 ro2 gm1 gm2 Rc1 Rs1 Rs2'
 )
 
+def transconductance(Id, vg, vs, vth):
+
+    transconductance = (2 * Id) / (vg - vs - vth)
+    return transconductance
+
+def channel_leng_resistance(lamda, Id):
+    Ro = 1/(lamda * Id)
+    return ro
+
 
 def AmpGain(ro1, ro2, gm1, gm2, rc1, Rs1=0, Rs2=0):
 
@@ -31,4 +40,6 @@ def AmpGain(ro1, ro2, gm1, gm2, rc1, Rs1=0, Rs2=0):
     return gain
 
 equation = AmpGain(ro1, ro2, gm1, gm2, Rc1)
-print(sp.latex(equation))
+print(sp.cancel(equation))
+
+print(f'gm for nm2: {transconductance(5e-4, 1.186, 0, .48)}')
