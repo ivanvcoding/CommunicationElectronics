@@ -1,5 +1,16 @@
-Will be discussing what needs to be done for the project through here and trying to document changes to make 
-writing the report a little easier. 
+Will be discussing what needs to be done for the project through here and trying to document changes 
+to make writing the report a little easier. 
 
 
+December 2nd, 2026
+Alright so the design of the amplifier so far is as follows: 
 
+	- Cascode Amplifier 
+	- Resistors in parallel with parent current mirror to change bias current
+	- 4 different gain modes (12, 15, 18, 21 dB or 4, 5.7, 8, 12 V/V )
+
+It should be noted that we have a lot of design freedom and the design process got a lot more fun since
+we were given new variables (Length and Width) for the mosfets. With these variables, that means we can 
+scale the currents inside the mosfets which in turn gives us more freedom for gm (Transconductance). This
+also means that we can play around with our gain even more since most of the gain relies on the gm of the
+transistors. 
