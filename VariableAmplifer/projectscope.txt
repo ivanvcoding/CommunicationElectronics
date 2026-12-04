@@ -14,3 +14,34 @@ we were given new variables (Length and Width) for the mosfets. With these varia
 scale the currents inside the mosfets which in turn gives us more freedom for gm (Transconductance). This
 also means that we can play around with our gain even more since most of the gain relies on the gm of the
 transistors. 
+
+
+
+For the following Parameters:
+
+M0: 
+	- 1.5 mA = Id
+	- 1.6k = Rc
+	- Vov = .8 volts
+	- W / L = 52 (18.25 / .35)
+
+Capacitor values(fF): 
+
+	- Cgs - 19 
+	- 5.5
+	- 27
+	- 32;
+
+M2:
+	- Id = 3.4 mA
+	- W / L = 840 (293.85 / .35)
+	- Vov = .3 v
+	- gm = .0225
+
+Capacitor Values(fF):
+	- 882
+	-44
+	- 735
+	- 863
+
+ 
