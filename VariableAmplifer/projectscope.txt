@@ -44,4 +44,53 @@ Capacitor Values(fF):
 	- 735
 	- 863
 
- 
+After carefull consideration, we realized that we were being too stingy / scarce with the current / power. We raised the power of the parent current mirror
+so that we can then scale down our amplifier bias current by lowering device ratio and increasing vov. This means that we can actually dump all of our 
+parasitics into the parent current mirror and decrease our parasitics for our amplifier. 
+
+Further more since Vd grows with a smaller resistance at the drain, we can also increase the bias currents at both the amplifer and current mirror stages.
+
+M0:
+
+	- Id = 20mA
+	- W/L = 4938.14 (1728.35 / .35)
+	- Vov = .3 v
+	- Vd = .78
+	- R = 140 (Will be getting smaller and raising our Id which will increase our Gain in amp)
+
+The next thing I will be doing is looking at the current mirror of M2 and ensuring that I can get a similar / smaller bias current by minimizing the W/L 
+ratio, thus decreasing my parasitics. 
+
+
+After trying different values accoring to the simulation and choosing differnt values for the W/L ratios of the transistors I came up with this:
+
+M2:
+	- Id = 3.75 mA
+	- W/L = 925.92 however simulation was actually 871.57
+	- Vov = 0.3 (Same as current mirror since same VGS)
+	- Vd = Dependent on M1 ***
+
+M1: 
+	- Id = 3.74mA
+	- W/L = 148.14 (51.85/,35)
+	- Vov = .75 (Higher than other ones!)
+	- Vd = 2.85 v
+
+It should be noted these were the values for when the bias current is 20 mA. As the Rc of the current mirror changes, the bias current changes as well.
+If the parent bias current changes, then our gain changes too. The only things that stay constant here are our W/L ratios but these are subject to 
+change as well once we add the tuning network and the matching networks. Over all though this amplifier works and can be adjusted accordingly to better
+meet the goals.
+
+
+Some things that were realized here :
+
+Since the parent current mirror is only in charge of setting the bias current, we're able to increase the W/L to a very high count since the parasitics for
+this transistor won't affect our gain. So we were able to make this gain extremely large and from here we were able to turn this very high current into a 
+much smaller current by reducing the W/L ratio of the other current mirror. And M1 was able to become even smaller (W/L) since this Vov could be raised 
+higher. As a result the parasitics for M1 are tiny, followed by M2 who also remained fairly small. More testing can be done to see just how far this can 
+be pushed. The only downside I see to this is the fact that the high current is constantly being pulled by the power supply so it can be seen as wasted 
+power. However 20mA at 3.6 V only wastes about 72mW of power. Less than half the power that's allowed to be used. 
+
+
+The next part will involve the creation of the tuning network which will allow us to create a more localized bandwidth/frequency response. This will 
+change the output impedance which will affect our gain so we'll have to revisit the W/L ratios and the bias currents. 
